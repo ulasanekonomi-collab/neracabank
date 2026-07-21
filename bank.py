@@ -35,7 +35,7 @@ npl_pct = st.sidebar.slider("Persentase Kredit Bermasalah (NPL %)", 0.0, 10.0, 2
 
 # ==================== KALKULASI RASIO ====================
 ldr = (kredit / dpk) * 100 if dpk > 0 else 0
-car = (modal / (kredit * 0.8 + surat_berharga * 0.2)) * 100 # Contoh ATMR sederhana
+car = (modal / (kredit * 0.8 + surat_berharga * 0.2)) * 100 if (kredit * 0.8 + surat_berharga * 0.2) > 0 else 0
 npl_nominal = kredit * (npl_pct / 100)
 
 # ==================== TAMPILAN UTAMA ====================
@@ -85,11 +85,40 @@ st.info(f"""
 - **Efisiensi Intermediasi (LDR):** Angka LDR saat ini **{ldr:.1f}%**. {'LDR terlalu tinggi, waspada likuiditas!' if ldr > 95 else ('LDR ideal.' if ldr >= 80 else 'LDR rendah, dana belum tersalurkan optimal.')}
 """)
 
+st.markdown("---")
+
+# ==================== GLOSARIUM ISTILAH ====================
+with st.expander("📖 Glosarium & Penjelasan Istilah Finansial", expanded=False):
+    st.markdown("""
+    ### 1. Komponen Neraca Bank
+    * **Aset (Aktiva):** Penggunaan dana yang dimiliki oleh bank. Terdiri atas kas, Giro Wajib Minimal (GWM), investasi surat berharga, dan penyaluran kredit.
+    * **Liabilitas (Kewajiban):** Kewajiban pembayaran bank kepada pihak luar, seperti simpanan nasabah (DPK) atau pinjaman dari bank lain/Bank Indonesia.
+    * **Ekuitas (Modal):** Modal bersih milik pemilik bank yang terdiri dari modal disetor dan akumulasi laba ditahan.
+    * **Dana Pihak Ketiga (DPK):** Dana yang dihimpun bank dari masyarakat (nasabah), meliputi Giro, Tabungan, dan Deposito Berjangka.
+    * **Giro Wajib Minimal (GWM):** Simpanan minimum yang wajib dipelihara oleh bank umum dalam bentuk saldo giro di Bank Indonesia sebagai bentuk instrumen likuiditas dan kebijakan moneter.
+    * **Surat Berharga (SBN / SRBI):** Penempatan dana cadangan likuiditas bank dalam instrumen surat utang negara atau instrumen moneter Bank Indonesia yang menghasilkan imbal hasil (*yield*).
+
+    ---
+
+    ### 2. Rasio Keuangan & Indikator Risiko
+    * **Loan to Deposit Ratio (LDR):** Rasio untuk mengukur tingkat efisiensi penyaluran kredit dibanding DPK yang dihimpun.
+      $$\text{LDR} = \frac{\text{Total Kredit Disalurkan}}{\text{Total DPK}} \times 100\%$$
+      *Target ideal regulator umumnya berkisar antara **84% – 94%**.*
+
+    * **Non-Performing Loan (NPL):** Rasio kredit bermasalah atau kredit macet (pembayaran angsuran terhambat > 90 hari).
+      $$\text{NPL} = \frac{\text{Kredit Bermasalah}}{\text{Total Kredit Disalurkan}} \times 100\%$$
+      *Batas aman regulasi OJK biasanya maksimal **5%**.*
+
+    * **Capital Adequacy Ratio (CAR):** Rasio kecukupan modal untuk mengukur kemampuan modal bank dalam menyerap risiko kerugian (misal akibat kredit macet).
+      $$\text{CAR} = \frac{\text{Modal (Ekuitas)}}{\text{Aset Tertimbang Menurut Risiko (ATMR)}} \times 100\%$$
+      *Batas aman minimum biasanya **8% – 12%** tergantung profil risiko bank.*
+    """)
+
 # ==================== FOOTER ====================
 st.markdown("---")
 st.markdown(
-    "<p style='text-align: center; font-size: 12px; color: #888888;'>"
+    "<div style='text-align: center; color: gray; font-size: 11px;'>"
     "dikembangkan oleh Yuhka Sundaya, Ekonomi Pembangunan Unisba | 2026"
-    "</p>",
+    "</div>",
     unsafe_allow_html=True
 )
