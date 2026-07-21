@@ -29,7 +29,7 @@ surat_berharga = st.sidebar.slider("Surat Berharga (SBN / SRBI)", min_value=0, m
 # Sisa dana otomatis masuk Kas/GWM
 kas_gwm = total_pasiva - (kredit + surat_berharga)
 
-# Parameter RisikoTambahan
+# Parameter Risiko Tambahan
 st.sidebar.subheader("3. Asumsi Risiko")
 npl_pct = st.sidebar.slider("Persentase Kredit Bermasalah (NPL %)", 0.0, 10.0, 2.5, 0.5)
 
@@ -84,3 +84,12 @@ st.info(f"""
 - **Likuiditas:** Bank memiliki kas/GWM sebesar **Rp {kas_gwm:,} M** ({kas_gwm/total_pasiva*100:.1f}% dari total aset).
 - **Efisiensi Intermediasi (LDR):** Angka LDR saat ini **{ldr:.1f}%**. {'LDR terlalu tinggi, waspada likuiditas!' if ldr > 95 else ('LDR ideal.' if ldr >= 80 else 'LDR rendah, dana belum tersalurkan optimal.')}
 """)
+
+# ==================== FOOTER ====================
+st.markdown("---")
+st.markdown(
+    "<p style='text-align: center; font-size: 12px; color: #888888;'>"
+    "dikembangkan oleh Yuhka Sundaya, Ekonomi Pembangunan Unisba | 2026"
+    "</p>",
+    unsafe_allow_html=True
+)
